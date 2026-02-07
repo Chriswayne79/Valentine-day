@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Page</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+background-color: #ffe6eb;
+overflow-x: hidden;
+}
+
+/* Fade out/in for image and text */
+.fadeOut {
+opacity: 0;
+transition: opacity 0.8s ease;
+}
+
+button {
+padding: 10px 20px;
+font-size: 18px;
+margin: 10px;
+cursor: pointer;
+}
+
+#yesBtn {
+transition: all 0.3s ease;
+}
+
+/* Main starting image */
+#startImage {
+max-width: 560px;
+opacity: 1;
+margin-top: 20px;
+transition: opacity 1s ease;
+}
+
+/* Image after YES click */
+#loveImage {
+display: none;
+max-width: 560px;
+opacity: 0;
+margin-top: 20px;
+}
+
+/* Angry emoji */
+#angryEmoji {
+font-size: 70px;
+opacity: 0;
+}
+
+/* Fast flashing animation for angry emoji */
+.fade {
+animation: fastFade 0.15s linear infinite alternate;
+}
+
+@keyframes fastFade {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* Floating hearts */
+.heart {
+position: fixed;
+bottom: -20px;
+font-size: 24px;
+animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+from { transform: translateY(0); opacity: 1; }
+to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Hidden YouTube music iframe */
+#musicPlayer {
+display: none;
+width: 0;
+height: 0;
+border: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START IMAGE -->
+<img id="startImage" src="https://i.pinimg.com/736x/f2/2f/6d/f22f6df35e7af87788b2677a25a9e89a.jpg">
+
+<!-- IMAGE SHOWN AFTER YES -->
+<img id="loveImage" src="https://i.pinimg.com/736x/6a/62/f9/6a62f94be8ce1bc2ae4688a457d620b0.jpg">
+
+<!-- YOUTUBE MUSIC PLAYER (hidden, plays after YES) -->
+<iframe id="musicPlayer" frameborder="0" allow="autoplay"></iframe>
+
+<h2 id="questionText">Will you be my valentine?</h2>
+
+<div id="angryEmoji">😡</div>
+
+<button id="yesBtn">YES</button>
+<button id="noBtn">NO</button>
+
+<script>
+
+let yesSize = 1;
+
+// Create floating hearts
+function createHearts() {
+for(let i=0;i<20;i++){
+let heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "💖";
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = (20 + Math.random()*30) + "px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+}
+}
+
+// YES button clicked → hide start image, show love image, play music
+document.getElementById("yesBtn").onclick = function() {
+
+let startImage = document.getElementById("startImage");
+let loveImage = document.getElementById("loveImage");
+let music = document.getElementById("musicPlayer");
+
+// Fade out start image
+startImage.style.opacity = 0;
+
+setTimeout(()=> {
+startImage.style.display = "none";
+
+// Show love image and fade in
+loveImage.style.display = "block";
+loveImage.style.opacity = 0;
+
+setTimeout(()=> {
+loveImage.style.transition = "opacity 1s ease";
+loveImage.style.opacity = 1;
+}, 50);
+
+},800);
+
+// Change text to "Thank you ❤️"
+let text = document.getElementById("questionText");
+text.classList.add("fadeOut");
+setTimeout(()=>{
+text.textContent = "Thank you, nugget ❤️";
+text.classList.remove("fadeOut");
+},400);
+
+// Set YouTube music src dynamically and show it
+music.src = "https://www.youtube.com/embed/IKHGaOJejY4?autoplay=1&loop=1&playlist=IKHGaOJejY4&controls=0&mute=0";
+music.style.display = "block";
+
+// Hearts animation
+createHearts();
+};
+
+// NO button clicked → angry emoji + YES grows
+document.getElementById("noBtn").onclick = function() {
+
+yesSize += 0.3;
+document.getElementById("yesBtn").style.transform =
+"scale(" + yesSize + ")";
+
+let emoji = document.getElementById("angryEmoji");
+emoji.classList.remove("fade");
+void emoji.offsetWidth;
+emoji.classList.add("fade");
+setTimeout(()=>{
+emoji.classList.remove("fade");
+emoji.style.opacity = 0;
+},1000);
+};
+
+</script>
+
+</body>
+</html>
